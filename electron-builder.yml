@@ -1,0 +1,48 @@
+appId: dev.terminx.app
+productName: TerminX
+directories:
+  output: dist
+  buildResources: resources
+files:
+  - out/**/*
+  - package.json
+  - "!**/.{idea,git,vscode}"
+  - "!**/{.eslintrc,.prettierrc,tsconfig*.json}"
+asarUnpack:
+  - node_modules/better-sqlite3/**
+  - node_modules/keytar/**
+win:
+  target:
+    - target: nsis
+      arch:
+        - x64
+    - target: msi
+      arch:
+        - x64
+  icon: resources/icons/icon.ico
+nsis:
+  oneClick: false
+  perMachine: false
+  allowToChangeInstallationDirectory: true
+  artifactName: TerminX-Setup-${version}.${ext}
+mac:
+  target:
+    - dmg
+    - zip
+  icon: resources/icons/icon.icns
+  category: public.app-category.developer-tools
+  hardenedRuntime: true
+  gatekeeperAssess: false
+  entitlements: resources/entitlements.mac.plist
+  entitlementsInherit: resources/entitlements.mac.plist
+linux:
+  target:
+    - AppImage
+    - deb
+  icon: resources/icons
+  category: Development
+  artifactName: TerminX-${version}.${ext}
+publish:
+  - provider: github
+    owner: terminx-app
+    repo: terminx
